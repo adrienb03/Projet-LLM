@@ -1,0 +1,32 @@
+# CRÉATION BRANCHE PERSONNELLE
+================================================
+# 1. Branche perso et premiers codes
+git checkout -b nom-branche-perso
+travail sur le code
+git add .
+git commit -m "Description du travail"
+
+# 2. Envoie branche perso et connection permanente 
+git push -u origin nom-branche-perso
+
+# 3. Travail sur le code
+travil sur le code 
+git add .
+git commit -m "Description du travail"
+git push
+================================================
+
+
+
+# FUSIONNER DANS MAIN
+================================================
+# 1. Aller sur main et mise à jour
+git checkout main
+git pull origin main
+
+# 2. Fusionner ta branche
+git merge adrien-nom-feature
+
+# 3. Pousser main à jour
+git push origin main
+================================================
