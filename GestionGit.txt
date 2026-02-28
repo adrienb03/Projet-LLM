@@ -1,4 +1,5 @@
-# CRÉATION BRANCHE PERSONNELLE
+================================================
+### CRÉATION BRANCHE PERSONNELLE
 ================================================
 # 1. Branche perso et premiers codes
 git checkout -b nom-branche-perso
@@ -17,16 +18,33 @@ git push
 ================================================
 
 
-
-# FUSIONNER DANS MAIN
+================================================
+### FUSIONNER DANS MAIN
 ================================================
 # 1. Aller sur main et mise à jour
 git checkout main
 git pull origin main
 
 # 2. Fusionner ta branche
-git merge adrien-nom-feature
+git merge nom-branche-perso
 
 # 3. Pousser main à jour
 git push origin main
+================================================
+
+
+
+================================================
+### NETTOYAGE BRANCHE PERSO ET CRÉATION NOUVELLE
+================================================
+# 1. Supprimer la branche locale
+git branch -d nom-branche-perso
+
+# 2. Supprimer la branche distante sur GitHub
+git push origin --delete nom-branche-perso
+
+# 4. Créer une NOUVELLE branche pour prochaine feature
+git checkout main
+git pull origin main
+git checkout -b nouvelle-branche-perso
 ================================================
