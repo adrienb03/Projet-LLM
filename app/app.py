@@ -28,5 +28,5 @@ if st.button("Rechercher"):
         st.warning("Veuillez entrer une question.")
 
 
-# Lancer le code avec Streamlit : python -m streamlit run app/app.py
+# Lancer le code avec streamlit : python -m streamlit run app/app.py
 
