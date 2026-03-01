@@ -1,4 +1,5 @@
-# scripts/ingestion.py
+# SCRIPT D'INGESTION DES DOCUMENTS PDF
+
 import os
 from dotenv import load_dotenv
 from qdrant_client import QdrantClient, models
@@ -14,7 +15,7 @@ QDRANT_URL = os.getenv("QDRANT_URL")
 QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
 COLLECTION_NAME = os.getenv("COLLECTION_NAME")
 
-# Connexion
+# Connexion Mistral et Qdrant
 mistral = Mistral(api_key=MISTRAL_API_KEY)
 qdrant = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
 
@@ -42,7 +43,7 @@ for fichier in os.listdir(DOSSIER_PDFS):
         if len(chunk.split()) > 50:
             chunks.append(chunk)
     
-    # 3. Vectorisation avec Mistral 1.x
+    # 3. Vectorisation avec Mistral
     response = mistral.embeddings.create(
         model="codestral-embed",
         inputs=chunks
@@ -67,6 +68,6 @@ for fichier in os.listdir(DOSSIER_PDFS):
         collection_name=COLLECTION_NAME,
         points=points
     )
-    print(f"✅ {fichier}: {len(points)} chunks")
+    print(f"{fichier}: {len(points)} chunks")
 
 # Lancer le script d'ingestion : python scripts/ingestion.py
