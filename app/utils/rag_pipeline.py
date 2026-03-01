@@ -16,16 +16,23 @@ class RAGPipeline:
 
         # 1. Vectoriser la question
         vector = self.mistral.embed(question)
-        
+
         # 2. Chercher dans Qdrant
         results = self.qdrant.search(vector)
-        
+
+        # Si aucun résultat pertinent (score trop bas)
+        if not results or results[0].score < 0.5:  # Seuil de confiance à 0.5
+            return {
+                "answer": "Je ne trouve pas cette information dans les documents disponibles.",
+                "sources": []
+            }
+
         # 3. Construire le contexte
         context = "\n\n".join([r.payload['text'] for r in results])
-        
+
         # 4. Générer la réponse
         answer = self.mistral.generate(question, context)
-        
+
         # 5. Retourner la réponse et les sources utilisées
         return {
             "answer": answer,
